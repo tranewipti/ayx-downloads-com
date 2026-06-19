@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tranewipti.github.io/ayx-downloads-com/sitemap.xml

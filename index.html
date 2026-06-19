@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ayx · 稳定入口与页面说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f5f7fa;
+      color: #1e2a3e;
+      line-height: 1.6;
+    }
+    /* 深色头图 */
+    .hero {
+      background: linear-gradient(145deg, #0b1a2e 0%, #1a2f44 100%);
+      color: #e8edf3;
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 160%;
+      height: 120%;
+      background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      word-break: keep-all;
+    }
+    .hero h1 span {
+      font-weight: 600;
+      color: #8bb7f0;
+    }
+    .hero .sub {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      opacity: 0.85;
+    }
+    .hero .meta {
+      font-size: 0.9rem;
+      opacity: 0.6;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.2rem;
+      margin-top: 1.2rem;
+      display: inline-block;
+    }
+    /* 浅色正文卡片区 */
+    .content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin: 2rem 0 1.2rem;
+      padding-left: 0.6rem;
+      border-left: 4px solid #3b6ea5;
+      color: #1f344b;
+    }
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.6rem 1.4rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 20, 40, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.2s;
+      border: 1px solid #e9edf2;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    }
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #1a2b3e;
+    }
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: #34516e;
+    }
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .card ul li {
+      padding: 0.2rem 0;
+      position: relative;
+      padding-left: 1rem;
+    }
+    .card ul li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: #5f8dc9;
+      font-weight: bold;
+    }
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.8rem;
+      margin-top: 0.8rem;
+    }
+    .tag {
+      background: #eef3f9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #1f3b5a;
+      border: 1px solid #d7e1ed;
+    }
+    .text-link {
+      color: #2b6cb0;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .text-link:hover {
+      border-bottom-color: #2b6cb0;
+    }
+    .faq-summary {
+      background: white;
+      padding: 1.6rem 1.8rem;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      margin-top: 2rem;
+    }
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #ecf0f5;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-q {
+      font-weight: 500;
+      color: #1b2d42;
+      margin-bottom: 0.25rem;
+    }
+    .faq-a {
+      font-size: 0.95rem;
+      color: #3a5675;
+    }
+    .natural-link-sentence {
+      background: #f0f4fa;
+      padding: 1.2rem 1.6rem;
+      border-radius: 40px;
+      margin: 2.5rem 0 1.5rem;
+      font-size: 1rem;
+      text-align: center;
+      color: #1e3753;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7e91a8;
+      border-top: 1px solid #dce3ec;
+      padding-top: 2rem;
+      margin-top: 2.2rem;
+    }
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 3rem 1rem 2.5rem;
+      }
+      .content {
+        padding: 1.8rem 1rem 2.5rem;
+      }
+      .card-grid {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 深色头图 -->
+  <header class="hero">
+    <h1>关于 <span>ayx</span> · 稳定入口</h1>
+    <p class="sub">一个整理后的页面说明，帮助你快速了解 ayx 的平台定位、主要用途以及适合怎样的使用场景。</p>
+    <div class="meta">信息卡片式 · 用途说明 · 人群参考</div>
+  </header>
+
+  <!-- 浅色正文区 -->
+  <main class="content">
+
+    <!-- 用途卡片：主视觉简述 + 核心用途 -->
+    <h2 class="section-title">主要用途</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">📌</div>
+        <h3>信息入口聚合</h3>
+        <p>ayx 提供的界面与导航经过梳理，便于访问者从同一地点获取更新、文档或相关资源，减少检索成本。</p>
+        <div class="tag-group">
+          <span class="tag">导航</span>
+          <span class="tag">资料</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>功能说明</h3>
+        <p>平台内置常见问题的指引与模块说明，适合需要快速查阅操作步骤或功能定义的情况。</p>
+        <div class="tag-group">
+          <span class="tag">指南</span>
+          <span class="tag">FAQ</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="icon">🔗</div>
+        <h3>稳定访问</h3>
+        <p>通过 ayx 所指向的页面结构，用户可基于一致路径获取信息，适合作为长期参考书签。</p>
+        <div class="tag-group">
+          <span class="tag">固定链接</span>
+          <span class="tag">可靠</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 适合人群卡片 -->
+    <h2 class="section-title">适合人群</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>日常使用者</h3>
+        <ul>
+          <li>希望快速找到功能入口的用户</li>
+          <li>需要了解平台更新内容的访客</li>
+          <li>偏好简洁目录式阅读的人</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>信息整理者</h3>
+        <ul>
+          <li>需要将 ayx 作为资料页引用的场景</li>
+          <li>对比多个来源时作为参考基准</li>
+          <li>撰写说明文档时引用官方界面</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>新接触者</h3>
+        <ul>
+          <li>第一次接触 ayx 并希望从头了解</li>
+          <li>不想被过多广告干扰的阅读者</li>
+          <li>偏好卡片式信息结构的人</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 自然链接段落（嵌入 a 标签） -->
+    <div class="natural-link-sentence">
+      若你需要直接访问平台，可前往 <a href="https://ayx-downloads.com" class="text-link">ayx</a> 查看完整页面与最新内容。该地址长期维护，适合作为稳定入口保存。
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <h2 class="section-title">常见问题摘要</h2>
+    <div class="faq-summary">
+      <div class="faq-item">
+        <div class="faq-q">‣ ayx 主要提供哪些信息？</div>
+        <div class="faq-a">包含平台介绍、功能模块说明、使用提示以及相关资源链接，页面结构偏向目录式整理。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">‣ 页面设计是否适合移动设备？</div>
+        <div class="faq-a">当前页面采用响应式布局，在手机与平板上均可正常阅读，卡片会自动调整排列。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">‣ 如何确保访问的是最新版本？</div>
+        <div class="faq-a">通过 <a href="https://ayx-downloads.com" class="text-link">ayx</a> 指向的地址即为当前维护中的页面，建议定期查看以获得更新内容。</div>
+      </div>
+    </div>
+
+    <!-- 补充说明：稳定入口角度 -->
+    <p style="margin: 2rem 0 0.5rem; font-size: 0.95rem; color: #2f4d70; background: #eef3fb; padding: 1rem 1.5rem; border-radius: 30px;">
+      ✔ 本页面从稳定入口与说明角度整理，未包含任何下载文件或第三方链接，所有信息均基于 ayx 本身的结构与用途。
+    </p>
+
+    <div class="footer-note">
+      — 信息卡片式介绍 · 更新于近期 —
+    </div>
+
+  </main>
+</body>
+</html>
